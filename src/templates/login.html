@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<h1>{% block title %}{{title}}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+<form method="post">
+    <label for="email">Email</label>
+    <input type="email" name="email" id="email" value="{{ request.form['email'] }}" required><br>
+    <label for="password">password</label>
+    <input type="password" name="password" id="password">{{ request.form['password'] }}</input>
+    <input type="submit" value="Save">
+</form>
+{% endblock %}

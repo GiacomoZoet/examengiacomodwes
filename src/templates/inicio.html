@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block header %}
+<h1>{% block title %}{{title}}{% endblock %}</h1>
+{% endblock %}
+
+{% block content %}
+    <h1>Welcome, {{session.username}}</h1>
+    <h2>Your random 5 characters</h2>
+    <ul>
+        {% for c in characters %}
+        <li>
+            <p>{{ c.name }}</p>
+            <p>{{ c.species }}</p>
+            <img src="{{ c.image_url }}" alt="image">
+        </li>
+
+        {% endfor %}
+    </ul>
+
+{% endblock %}
